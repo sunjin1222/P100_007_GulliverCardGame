@@ -25,12 +25,12 @@ public class HandView : MonoBehaviour
 
     private void Render()
     {
-        RenderCards(gameManager.GetHand(gameManager.CurrentPlayerIndex),
+        RenderCards(gameManager.GetHand(gameManager.HumanPlayerIndex),
             transform, handViews, true);
         RenderCards(gameManager.TableCards, tableArea, tableViews, false);
 
-        submitButton.interactable = !gameManager.IsRoundOver;
-        passButton.interactable = !gameManager.IsRoundOver &&
+        submitButton.interactable = gameManager.CanHumanAct;
+        passButton.interactable = gameManager.CanHumanAct &&
             gameManager.CurrentTurn == TurnType.Dwarf && gameManager.HasDwarfPlay;
 
         if (gameManager.IsRoundOver)
@@ -82,7 +82,7 @@ public class HandView : MonoBehaviour
 
     private void OnCardClicked(CardView card)
     {
-        if (gameManager.IsRoundOver)
+        if (!gameManager.CanHumanAct)
         {
             return;
         }
@@ -102,6 +102,11 @@ public class HandView : MonoBehaviour
 
     public void SubmitSelected()
     {
+        if (!gameManager.CanHumanAct)
+        {
+            return;
+        }
+
         List<CardData> selected = handViews.FindAll(view => view.IsSelected)
             .ConvertAll(view => view.Data);
 
@@ -113,6 +118,11 @@ public class HandView : MonoBehaviour
 
     private void Pass()
     {
+        if (!gameManager.CanHumanAct)
+        {
+            return;
+        }
+
         if (!gameManager.TryPass(out string error))
         {
             statusText.text = error;

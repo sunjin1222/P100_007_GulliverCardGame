@@ -16,6 +16,9 @@ public class GameManager : MonoBehaviour
     private int lastDwarfPlayerIndex = -1;
 
     public int PlayerCount => playerHands.Count;
+    public int HumanPlayerIndex => 0;
+    public bool CanHumanAct => !IsRoundOver &&
+        CurrentPlayerIndex == HumanPlayerIndex && playerHands[HumanPlayerIndex].Count > 0;
     public int CurrentPlayerIndex { get; private set; }
     public TurnType CurrentTurn { get; private set; } = TurnType.Dwarf;
     public int CurrentRound { get; private set; } = 1;
