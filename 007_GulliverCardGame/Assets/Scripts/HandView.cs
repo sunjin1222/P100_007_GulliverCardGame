@@ -68,6 +68,11 @@ public class HandView : MonoBehaviour
 
     private void OnCardClicked(CardView card)
     {
+        if (gameManager.IsRoundOver)
+        {
+            return;
+        }
+
         bool selected = !card.IsSelected;
 
         if (selected && gameManager.CurrentTurn == TurnType.Giant)
@@ -87,6 +92,11 @@ public class HandView : MonoBehaviour
 
     public void SubmitSelected()
     {
+        if (gameManager.IsRoundOver)
+        {
+            return;
+        }
+
         if (gameManager.CurrentTurn == TurnType.Giant)
         {
             SubmitGiantSelected();

@@ -38,6 +38,11 @@ public class GameManager : MonoBehaviour
 
     public void AdvancePlayer()
     {
+        if (IsRoundOver)
+        {
+            return;
+        }
+
         CurrentPlayerIndex =
             (CurrentPlayerIndex + 1) % PlayerHands.Count;
 
@@ -48,6 +53,11 @@ public class GameManager : MonoBehaviour
 
     public void CompleteDwarfPlay()
     {
+        if (IsRoundOver)
+        {
+            return;
+        }
+
         if (CurrentTurn != TurnType.Dwarf)
         {
             return;
@@ -59,6 +69,11 @@ public class GameManager : MonoBehaviour
 
     public void PassDwarfTurn()
     {
+        if (IsRoundOver)
+        {
+            return;
+        }
+
         if (CurrentTurn != TurnType.Dwarf || !HasDwarfPlay)
         {
             return;
@@ -68,16 +83,26 @@ public class GameManager : MonoBehaviour
 
         if (CurrentPlayerIndex == lastDwarfPlayerIndex)
         {
-            SetTurn(TurnType.Giant);
+            if (!TryFinishRound())
+            {
+                SetTurn(TurnType.Giant);
+            }
         }
     }
 
     public TurnType CurrentTurn { get; private set; } = TurnType.Dwarf;
     public event System.Action<TurnType> TurnChanged;
+    public event System.Action RoundEnded;
 
     public bool TryPlayGiantCard(CardData card, out string error)
     {
         error = "";
+
+        if (IsRoundOver)
+        {
+            error = "The round is over.";
+            return false;
+        }
 
         if (CurrentTurn != TurnType.Giant)
         {
@@ -170,7 +195,11 @@ public class GameManager : MonoBehaviour
 
         CurrentPlayerIndex = penaltyPlayer;
         CurrentPlayerChanged?.Invoke(CurrentPlayerIndex);
-        SetTurn(TurnType.Dwarf);
+
+        if (!TryFinishRound())
+        {
+            SetTurn(TurnType.Dwarf);
+        }
 
         return penaltyPlayer;
     }
@@ -232,11 +261,17 @@ public class GameManager : MonoBehaviour
         }
 
         IsGameOver = CurrentRound >= roundsToPlay;
+        RoundEnded?.Invoke();
         return true;
     }
 
     public void SetTurn(TurnType turn)
     {
+        if (IsRoundOver)
+        {
+            return;
+        }
+
         if (CurrentTurn == turn)
         {
             return;
