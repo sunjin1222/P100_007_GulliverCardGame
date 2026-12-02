@@ -34,6 +34,6 @@ public class CardData
         Type = type;
         Color = CardColor.None;
 
-        Number = type == CardType.Lilliput ? 1 : 0;
+        Number = type == CardType.Lilliput ? 0 : 13;
     }
 }

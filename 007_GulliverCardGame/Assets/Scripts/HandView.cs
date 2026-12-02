@@ -68,6 +68,11 @@ public class HandView : MonoBehaviour
 
     private void OnCardClicked(CardView card)
     {
+        if (gameManager.IsRoundOver)
+        {
+            return;
+        }
+
         bool selected = !card.IsSelected;
 
         if (selected && gameManager.CurrentTurn == TurnType.Giant)
@@ -87,6 +92,11 @@ public class HandView : MonoBehaviour
 
     public void SubmitSelected()
     {
+        if (gameManager.IsRoundOver)
+        {
+            return;
+        }
+
         if (gameManager.CurrentTurn == TurnType.Giant)
         {
             SubmitGiantSelected();
@@ -101,26 +111,19 @@ public class HandView : MonoBehaviour
             return;
         }
 
-        foreach (CardView card in selected)
-        {
-            if (card.Data.Type != CardType.Normal)
-            {
-                statusText.text = "Special cards need a declaration (not available yet).";
-                return;
-            }
+        int selectedNumber = GetDwarfNumber(selected);
 
-            if (card.Data.Number != selected[0].Data.Number)
-            {
-                statusText.text = "Select cards with the same number.";
-                return;
-            }
+        if (selectedNumber < 0)
+        {
+            statusText.text =
+                "Use matching normal cards, optionally with L or G.";
+            return;
         }
 
         if (tableCards.Count > 0)
         {
             int previousCount = tableCards.Count;
-            int previousNumber = tableCards[0].Data.Number;
-            int selectedNumber = selected[0].Data.Number;
+            int previousNumber = GetDwarfNumber(tableCards);
 
             bool moreCards = selected.Count > previousCount;
             bool sameCountAndHigher =
@@ -150,6 +153,13 @@ public class HandView : MonoBehaviour
 
         ArrangeCards(tableCards);
         gameManager.CompleteDwarfPlay();
+    }
+
+    private int GetDwarfNumber(List<CardView> selected)
+    {
+        return gameManager.GetDwarfNumber(
+            selected.ConvertAll(card => card.Data)
+        );
     }
 
     private void SubmitGiantSelected()

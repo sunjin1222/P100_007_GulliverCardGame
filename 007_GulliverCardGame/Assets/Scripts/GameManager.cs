@@ -38,6 +38,11 @@ public class GameManager : MonoBehaviour
 
     public void AdvancePlayer()
     {
+        if (IsRoundOver)
+        {
+            return;
+        }
+
         CurrentPlayerIndex =
             (CurrentPlayerIndex + 1) % PlayerHands.Count;
 
@@ -48,6 +53,11 @@ public class GameManager : MonoBehaviour
 
     public void CompleteDwarfPlay()
     {
+        if (IsRoundOver)
+        {
+            return;
+        }
+
         if (CurrentTurn != TurnType.Dwarf)
         {
             return;
@@ -59,6 +69,11 @@ public class GameManager : MonoBehaviour
 
     public void PassDwarfTurn()
     {
+        if (IsRoundOver)
+        {
+            return;
+        }
+
         if (CurrentTurn != TurnType.Dwarf || !HasDwarfPlay)
         {
             return;
@@ -68,16 +83,65 @@ public class GameManager : MonoBehaviour
 
         if (CurrentPlayerIndex == lastDwarfPlayerIndex)
         {
-            SetTurn(TurnType.Giant);
+            if (!TryFinishRound())
+            {
+                SetTurn(TurnType.Giant);
+            }
         }
     }
 
     public TurnType CurrentTurn { get; private set; } = TurnType.Dwarf;
     public event System.Action<TurnType> TurnChanged;
+    public event System.Action RoundEnded;
+
+    public int GetDwarfNumber(List<CardData> selected)
+    {
+        if (selected.Count == 0)
+        {
+            return -1;
+        }
+
+        if (selected.Count == 1)
+        {
+            return selected[0].Number;
+        }
+
+        CardData normalCard = selected.Find(
+            card => card.Type == CardType.Normal);
+
+        if (normalCard == null)
+        {
+            return -1;
+        }
+
+        int number = normalCard.Number;
+
+        foreach (CardData card in selected)
+        {
+            if (card.Type == CardType.Brobdingnag)
+            {
+                return -1;
+            }
+
+            if (card.Type == CardType.Normal &&
+                card.Number != number)
+            {
+                return -1;
+            }
+        }
+
+        return number;
+    }
 
     public bool TryPlayGiantCard(CardData card, out string error)
     {
         error = "";
+
+        if (IsRoundOver)
+        {
+            error = "The round is over.";
+            return false;
+        }
 
         if (CurrentTurn != TurnType.Giant)
         {
@@ -99,18 +163,13 @@ public class GameManager : MonoBehaviour
             return false;
         }
 
-        if (card.Type != CardType.Normal)
-        {
-            error = "Special cards are not available yet.";
-            return false;
-        }
-
         bool hasLeadColor = hand.Exists(
             c => c.Type == CardType.Normal &&
                  c.Color == LeadColor
         );
 
-        if (LeadColor != CardColor.None &&
+        if (card.Type == CardType.Normal &&
+            LeadColor != CardColor.None &&
             hasLeadColor &&
             card.Color != LeadColor)
         {
@@ -118,7 +177,8 @@ public class GameManager : MonoBehaviour
             return false;
         }
 
-        if (GiantCards.Count == 0)
+        if (LeadColor == CardColor.None &&
+            card.Type == CardType.Normal)
         {
             LeadColor = card.Color;
         }
@@ -141,7 +201,8 @@ public class GameManager : MonoBehaviour
         }
 
         bool hasOtherColor = GiantCards.Exists(
-            card => card.Color != LeadColor);
+            card => card.Type == CardType.Normal &&
+                    card.Color != LeadColor);
 
         int penaltyIndex = -1;
 
@@ -149,7 +210,9 @@ public class GameManager : MonoBehaviour
         {
             CardData card = GiantCards[i];
 
-            if (hasOtherColor && card.Color == LeadColor)
+            if (hasOtherColor &&
+                (card.Type != CardType.Normal ||
+                 card.Color == LeadColor))
             {
                 continue;
             }
@@ -170,7 +233,11 @@ public class GameManager : MonoBehaviour
 
         CurrentPlayerIndex = penaltyPlayer;
         CurrentPlayerChanged?.Invoke(CurrentPlayerIndex);
-        SetTurn(TurnType.Dwarf);
+
+        if (!TryFinishRound())
+        {
+            SetTurn(TurnType.Dwarf);
+        }
 
         return penaltyPlayer;
     }
@@ -232,11 +299,17 @@ public class GameManager : MonoBehaviour
         }
 
         IsGameOver = CurrentRound >= roundsToPlay;
+        RoundEnded?.Invoke();
         return true;
     }
 
     public void SetTurn(TurnType turn)
     {
+        if (IsRoundOver)
+        {
+            return;
+        }
+
         if (CurrentTurn == turn)
         {
             return;
