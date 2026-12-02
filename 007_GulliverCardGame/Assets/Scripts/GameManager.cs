@@ -4,6 +4,15 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     [SerializeField, Range(3, 7)] private int playerCount = 3;
+    [SerializeField, Min(1)] private int roundsToPlay = 1;
+
+    public int CurrentRound { get; private set; } = 1;
+    public bool IsRoundOver { get; private set; }
+    public bool IsGameOver { get; private set; }
+    public List<PlayerResult> Results { get; private set; }
+        = new List<PlayerResult>();
+
+    private int[] totalScores;
 
 
     public List<List<CardData>> PlayerHands { get; private set; }
@@ -18,6 +27,7 @@ public class GameManager : MonoBehaviour
         PlayerHands = DeckFactory.DealHands(
             playerCount, out var excludedCards);
         ExcludedCards = excludedCards;
+        totalScores = new int[PlayerHands.Count];
     }
 
     public int CurrentPlayerIndex { get; private set; } = 0;
@@ -163,6 +173,66 @@ public class GameManager : MonoBehaviour
         SetTurn(TurnType.Dwarf);
 
         return penaltyPlayer;
+    }
+
+    public bool TryFinishRound()
+    {
+        if (IsRoundOver)
+        {
+            return true;
+        }
+
+        bool hasWinner = PlayerHands.Exists(
+            hand => hand.Count == 0);
+
+        if (!hasWinner)
+        {
+            return false;
+        }
+
+        IsRoundOver = true;
+        List<int> playerOrder = new List<int>();
+
+        for (int i = 0; i < PlayerHands.Count; i++)
+        {
+            totalScores[i] -= PlayerHands[i].Count;
+            playerOrder.Add(i);
+        }
+
+        playerOrder.Sort((a, b) =>
+        {
+            int scoreComparison =
+                totalScores[b].CompareTo(totalScores[a]);
+
+            return scoreComparison != 0
+                ? scoreComparison
+                : a.CompareTo(b);
+        });
+
+        Results.Clear();
+        int rank = 1;
+
+        for (int i = 0; i < playerOrder.Count; i++)
+        {
+            int playerIndex = playerOrder[i];
+
+            if (i > 0 &&
+                totalScores[playerIndex] !=
+                totalScores[playerOrder[i - 1]])
+            {
+                rank = i + 1;
+            }
+
+            Results.Add(new PlayerResult(
+                playerIndex,
+                rank,
+                PlayerHands[playerIndex].Count,
+                totalScores[playerIndex]
+            ));
+        }
+
+        IsGameOver = CurrentRound >= roundsToPlay;
+        return true;
     }
 
     public void SetTurn(TurnType turn)
