@@ -7,6 +7,7 @@ public class CardView : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private Image background;
     [SerializeField] private TMP_Text numberText;
+    [SerializeField] private TMP_Text cornerNumberText;
 
     public CardData Data { get; private set; }
     public bool IsSelected { get; private set; }
@@ -41,6 +42,12 @@ public class CardView : MonoBehaviour, IPointerClickHandler
         rect.anchoredPosition += new Vector2(0f, IsSelected ? 20f : -20f);
     }
 
+    private void SetNumberText(string text)
+    {
+        numberText.text = text;
+        cornerNumberText.text = text;
+    }
+
     public void SetCard(CardData card)
     {
         Data = card;
@@ -51,20 +58,20 @@ public class CardView : MonoBehaviour, IPointerClickHandler
             switch (card.Type)
             {
                 case CardType.Gulliver:
-                    numberText.text = "G";
+                    SetNumberText("G");
                     break;
                 case CardType.Lilliput:
-                    numberText.text = "L";
+                    SetNumberText("L");
                     break;
                 case CardType.Brobdingnag:
-                    numberText.text = "B";
+                    SetNumberText("B");
                     break;
             }
 
             return;
         }
 
-        numberText.text = card.Number.ToString();
+        SetNumberText(card.Number.ToString());
 
         switch (card.Color)
         {

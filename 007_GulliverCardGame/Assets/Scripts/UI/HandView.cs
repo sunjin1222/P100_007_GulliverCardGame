@@ -11,6 +11,7 @@ public class HandView : MonoBehaviour
     [SerializeField] private Button passButton;
     [SerializeField] private TMP_Text statusText;
     [SerializeField] private RectTransform tableArea;
+    [SerializeField, Min(0f)] private float defaultSpacing = 80f;
 
     private readonly List<CardView> handViews = new List<CardView>();
     private readonly List<CardView> tableViews = new List<CardView>();
@@ -72,11 +73,40 @@ public class HandView : MonoBehaviour
             {
                 view.Clicked += OnCardClicked;
             }
+        }
 
-            RectTransform rect = (RectTransform)view.transform;
-            rect.localScale = Vector3.one * 0.7f;
+        LayoutCards(views, (RectTransform)parent);
+    }
+
+    private void OnRectTransformDimensionsChange()
+    {
+        LayoutCards(handViews, (RectTransform)transform);
+    }
+
+    private void LayoutCards(List<CardView> views, RectTransform area)
+    {
+        if (views.Count == 0)
+        {
+            return;
+        }
+
+        const float cardScale = 0.7f;
+
+        float cardWidth =
+            ((RectTransform)cardPrefab.transform).rect.width * cardScale;
+        float spacing = views.Count > 1
+            ? Mathf.Min(
+                defaultSpacing,
+                Mathf.Max(0f, area.rect.width - cardWidth) / (views.Count - 1))
+            : 0f;
+
+        for (int i = 0; i < views.Count; i++)
+        {
+            RectTransform rect = (RectTransform)views[i].transform;
+            rect.localScale = Vector3.one * cardScale;
             rect.anchoredPosition = new Vector2(
-                (i - (data.Count - 1) * 0.5f) * 106f, 0f);
+                (i - (views.Count - 1) * 0.5f) * spacing,
+                views[i].IsSelected ? 20f : 0f);
         }
     }
 
