@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,134 +7,42 @@ public class GameManager : MonoBehaviour
     [SerializeField, Range(3, 7)] private int playerCount = 3;
     [SerializeField, Min(1)] private int roundsToPlay = 1;
 
+    private List<List<CardData>> playerHands;
+    private List<CardData> excludedCards;
+    private readonly List<CardData> tableCards = new List<CardData>();
+    private readonly List<int> giantPlayerIndices = new List<int>();
+    private List<PlayerResult> results = new List<PlayerResult>();
+    private int[] totalScores;
+    private int lastDwarfPlayerIndex = -1;
+
+    public int PlayerCount => playerHands.Count;
+    public int CurrentPlayerIndex { get; private set; }
+    public TurnType CurrentTurn { get; private set; } = TurnType.Dwarf;
     public int CurrentRound { get; private set; } = 1;
     public bool IsRoundOver { get; private set; }
     public bool IsGameOver { get; private set; }
-    public List<PlayerResult> Results { get; private set; }
-        = new List<PlayerResult>();
-
-    private int[] totalScores;
-
-
-    public List<List<CardData>> PlayerHands { get; private set; }
-    public List<CardData> ExcludedCards { get; private set; }
-
-    public List<CardData> GiantCards { get; } = new List<CardData>();
-    public List<int> GiantPlayerIndices { get; } = new List<int>();
+    public bool HasDwarfPlay => lastDwarfPlayerIndex >= 0;
     public CardColor LeadColor { get; private set; } = CardColor.None;
+    public int LastPenaltyPlayerIndex { get; private set; } = -1;
+    public IReadOnlyList<CardData> TableCards => tableCards.AsReadOnly();
+    public IReadOnlyList<CardData> ExcludedCards => excludedCards.AsReadOnly();
+    public IReadOnlyList<PlayerResult> Results => results.AsReadOnly();
+
+    public event Action StateChanged;
+    public event Action RoundEnded;
 
     private void Awake()
     {
-        PlayerHands = DeckFactory.DealHands(
-            playerCount, out var excludedCards);
-        ExcludedCards = excludedCards;
-        totalScores = new int[PlayerHands.Count];
+        playerHands = DeckFactory.DealHands(playerCount, out excludedCards);
+        totalScores = new int[playerHands.Count];
     }
 
-    public int CurrentPlayerIndex { get; private set; } = 0;
-    private int lastDwarfPlayerIndex = -1;
-    public bool HasDwarfPlay => lastDwarfPlayerIndex >= 0;
-
-    public event System.Action<int> CurrentPlayerChanged;
-
-    public void AdvancePlayer()
+    public IReadOnlyList<CardData> GetHand(int playerIndex)
     {
-        if (IsRoundOver)
-        {
-            return;
-        }
-
-        CurrentPlayerIndex =
-            (CurrentPlayerIndex + 1) % PlayerHands.Count;
-
-        CurrentPlayerChanged?.Invoke(CurrentPlayerIndex);
-
-        Debug.Log($"현재 플레이어: {CurrentPlayerIndex + 1}번");
+        return playerHands[playerIndex].AsReadOnly();
     }
 
-    public void CompleteDwarfPlay()
-    {
-        if (IsRoundOver)
-        {
-            return;
-        }
-
-        if (CurrentTurn != TurnType.Dwarf)
-        {
-            return;
-        }
-
-        lastDwarfPlayerIndex = CurrentPlayerIndex;
-        AdvancePlayer();
-    }
-
-    public void PassDwarfTurn()
-    {
-        if (IsRoundOver)
-        {
-            return;
-        }
-
-        if (CurrentTurn != TurnType.Dwarf || !HasDwarfPlay)
-        {
-            return;
-        }
-
-        AdvancePlayer();
-
-        if (CurrentPlayerIndex == lastDwarfPlayerIndex)
-        {
-            if (!TryFinishRound())
-            {
-                SetTurn(TurnType.Giant);
-            }
-        }
-    }
-
-    public TurnType CurrentTurn { get; private set; } = TurnType.Dwarf;
-    public event System.Action<TurnType> TurnChanged;
-    public event System.Action RoundEnded;
-
-    public int GetDwarfNumber(List<CardData> selected)
-    {
-        if (selected.Count == 0)
-        {
-            return -1;
-        }
-
-        if (selected.Count == 1)
-        {
-            return selected[0].Number;
-        }
-
-        CardData normalCard = selected.Find(
-            card => card.Type == CardType.Normal);
-
-        if (normalCard == null)
-        {
-            return -1;
-        }
-
-        int number = normalCard.Number;
-
-        foreach (CardData card in selected)
-        {
-            if (card.Type == CardType.Brobdingnag)
-            {
-                return -1;
-            }
-
-            if (card.Type == CardType.Normal &&
-                card.Number != number)
-            {
-                return -1;
-            }
-        }
-
-        return number;
-    }
-
-    public bool TryPlayGiantCard(CardData card, out string error)
+    public bool TrySubmitCards(IReadOnlyList<CardData> selected, out string error)
     {
         error = "";
 
@@ -143,211 +52,192 @@ public class GameManager : MonoBehaviour
             return false;
         }
 
-        if (CurrentTurn != TurnType.Giant)
+        if (selected == null || selected.Count == 0)
         {
-            error = "Not the giant turn.";
+            error = "Select at least one card.";
             return false;
         }
 
-        if (GiantPlayerIndices.Contains(CurrentPlayerIndex))
+        List<CardData> hand = playerHands[CurrentPlayerIndex];
+        HashSet<CardData> unique = new HashSet<CardData>();
+
+        foreach (CardData card in selected)
         {
-            error = "This player has already played.";
-            return false;
+            if (card == null || !hand.Contains(card) || !unique.Add(card))
+            {
+                error = "Select distinct cards from the current player's hand.";
+                return false;
+            }
         }
 
-        List<CardData> hand = PlayerHands[CurrentPlayerIndex];
-
-        if (card == null || !hand.Contains(card))
+        if (CurrentTurn == TurnType.Dwarf)
         {
-            error = "Card is not in this player's hand.";
-            return false;
+            if (!DwarfRules.CanBeat(selected, tableCards))
+            {
+                error = "Use matching numbers and beat the previous play.";
+                return false;
+            }
+        }
+        else
+        {
+            if (selected.Count != 1)
+            {
+                error = "Select exactly one card.";
+                return false;
+            }
+
+            if (giantPlayerIndices.Contains(CurrentPlayerIndex) ||
+                !GiantRules.CanPlay(selected[0], hand, LeadColor))
+            {
+                error = "Follow the lead color; each player plays once.";
+                return false;
+            }
         }
 
-        bool hasLeadColor = hand.Exists(
-            c => c.Type == CardType.Normal &&
-                 c.Color == LeadColor
-        );
+        // Snapshot the request before changing lists that a caller may be reading.
+        List<CardData> played = new List<CardData>(selected);
+        LastPenaltyPlayerIndex = -1;
 
-        if (card.Type == CardType.Normal &&
-            LeadColor != CardColor.None &&
-            hasLeadColor &&
-            card.Color != LeadColor)
+        foreach (CardData card in played)
         {
-            error = "You must follow the lead color.";
-            return false;
+            hand.Remove(card);
         }
 
-        if (LeadColor == CardColor.None &&
-            card.Type == CardType.Normal)
+        if (CurrentTurn == TurnType.Dwarf)
         {
-            LeadColor = card.Color;
+            tableCards.Clear();
+            tableCards.AddRange(played);
+            lastDwarfPlayerIndex = CurrentPlayerIndex;
+            AdvancePlayer();
+        }
+        else
+        {
+            CardData card = played[0];
+
+            if (LeadColor == CardColor.None && card.Type == CardType.Normal)
+            {
+                LeadColor = card.Color;
+            }
+
+            tableCards.Add(card);
+            giantPlayerIndices.Add(CurrentPlayerIndex);
+
+            if (tableCards.Count == playerHands.Count)
+            {
+                ResolveGiantTrick();
+            }
+            else
+            {
+                AdvancePlayer();
+            }
         }
 
-        hand.Remove(card);
-        GiantCards.Add(card);
-        GiantPlayerIndices.Add(CurrentPlayerIndex);
-
+        NotifyStateChanged();
         return true;
     }
 
-    public int ResolveGiantTrick()
+    public bool TryPass(out string error)
     {
-        if (CurrentTurn != TurnType.Giant ||
-            GiantCards.Count != PlayerHands.Count ||
-            GiantPlayerIndices.Count != GiantCards.Count)
+        error = "";
+
+        if (IsRoundOver || CurrentTurn != TurnType.Dwarf || !HasDwarfPlay)
         {
-            throw new System.InvalidOperationException(
-                "All players must play before resolving the trick.");
+            error = "Pass is available only after a play in the dwarf turn.";
+            return false;
         }
 
-        bool hasOtherColor = GiantCards.Exists(
-            card => card.Type == CardType.Normal &&
-                    card.Color != LeadColor);
+        LastPenaltyPlayerIndex = -1;
+        AdvancePlayer();
 
-        int penaltyIndex = -1;
-
-        for (int i = 0; i < GiantCards.Count; i++)
+        if (CurrentPlayerIndex == lastDwarfPlayerIndex && !TryFinishRound())
         {
-            CardData card = GiantCards[i];
-
-            if (hasOtherColor &&
-                (card.Type != CardType.Normal ||
-                 card.Color == LeadColor))
-            {
-                continue;
-            }
-
-            if (penaltyIndex == -1 ||
-                card.Number <= GiantCards[penaltyIndex].Number)
-            {
-                penaltyIndex = i;
-            }
+            ChangeTurn(TurnType.Giant);
         }
 
-        int penaltyPlayer = GiantPlayerIndices[penaltyIndex];
-        PlayerHands[penaltyPlayer].AddRange(GiantCards);
+        NotifyStateChanged();
+        return true;
+    }
 
-        GiantCards.Clear();
-        GiantPlayerIndices.Clear();
+    private void AdvancePlayer()
+    {
+        CurrentPlayerIndex = (CurrentPlayerIndex + 1) % playerHands.Count;
+    }
+
+    private void ResolveGiantTrick()
+    {
+        int penaltyIndex = GiantRules.GetPenaltyIndex(tableCards, LeadColor);
+        int penaltyPlayer = giantPlayerIndices[penaltyIndex];
+        playerHands[penaltyPlayer].AddRange(tableCards);
+        tableCards.Clear();
+        giantPlayerIndices.Clear();
         LeadColor = CardColor.None;
-
         CurrentPlayerIndex = penaltyPlayer;
-        CurrentPlayerChanged?.Invoke(CurrentPlayerIndex);
+        LastPenaltyPlayerIndex = penaltyPlayer;
 
         if (!TryFinishRound())
         {
-            SetTurn(TurnType.Dwarf);
+            ChangeTurn(TurnType.Dwarf);
         }
-
-        return penaltyPlayer;
     }
 
-    public bool TryFinishRound()
+    private bool TryFinishRound()
     {
         if (IsRoundOver)
         {
             return true;
         }
 
-        bool hasWinner = PlayerHands.Exists(
-            hand => hand.Count == 0);
-
-        if (!hasWinner)
+        if (!playerHands.Exists(hand => hand.Count == 0))
         {
             return false;
         }
 
+        results = RoundScoring.Calculate(
+            playerHands.ConvertAll(hand => hand.Count), totalScores);
         IsRoundOver = true;
-        List<int> playerOrder = new List<int>();
-
-        for (int i = 0; i < PlayerHands.Count; i++)
-        {
-            totalScores[i] -= PlayerHands[i].Count;
-            playerOrder.Add(i);
-        }
-
-        playerOrder.Sort((a, b) =>
-        {
-            int scoreComparison =
-                totalScores[b].CompareTo(totalScores[a]);
-
-            return scoreComparison != 0
-                ? scoreComparison
-                : a.CompareTo(b);
-        });
-
-        Results.Clear();
-        int rank = 1;
-
-        for (int i = 0; i < playerOrder.Count; i++)
-        {
-            int playerIndex = playerOrder[i];
-
-            if (i > 0 &&
-                totalScores[playerIndex] !=
-                totalScores[playerOrder[i - 1]])
-            {
-                rank = i + 1;
-            }
-
-            Results.Add(new PlayerResult(
-                playerIndex,
-                rank,
-                PlayerHands[playerIndex].Count,
-                totalScores[playerIndex]
-            ));
-        }
-
         IsGameOver = CurrentRound >= roundsToPlay;
-        RoundEnded?.Invoke();
         return true;
     }
 
-    public void SetTurn(TurnType turn)
+    private void ChangeTurn(TurnType turn)
     {
-        if (IsRoundOver)
-        {
-            return;
-        }
-
-        if (CurrentTurn == turn)
-        {
-            return;
-        }
-
         CurrentTurn = turn;
+        tableCards.Clear();
+        giantPlayerIndices.Clear();
+        LeadColor = CardColor.None;
+        lastDwarfPlayerIndex = -1;
+    }
 
-        if (turn == TurnType.Giant)
+    private void NotifyStateChanged()
+    {
+        bool roundEnded = IsRoundOver;
+        StateChanged?.Invoke();
+
+        if (roundEnded)
         {
-            GiantCards.Clear();
-            GiantPlayerIndices.Clear();
-            LeadColor = CardColor.None;
+            RoundEnded?.Invoke();
         }
-
-        if (turn == TurnType.Dwarf)
-        {
-            lastDwarfPlayerIndex = -1;
-        }
-
-        TurnChanged?.Invoke(turn);
-        Debug.Log($"현재 턴: {turn}");
     }
 
     [ContextMenu("Test/Dwarf Turn")]
     private void TestDwarfTurn()
     {
-        if (Application.isPlaying)
-        {
-            SetTurn(TurnType.Dwarf);
-        }
+        SetTestTurn(TurnType.Dwarf);
     }
 
     [ContextMenu("Test/Giant Turn")]
     private void TestGiantTurn()
     {
-        if (Application.isPlaying)
+        SetTestTurn(TurnType.Giant);
+    }
+
+    private void SetTestTurn(TurnType turn)
+    {
+        if (Application.isPlaying && !IsRoundOver && CurrentTurn != turn)
         {
-            SetTurn(TurnType.Giant);
+            ChangeTurn(turn);
+            LastPenaltyPlayerIndex = -1;
+            NotifyStateChanged();
         }
     }
 }

@@ -1,7 +1,7 @@
-using TMPro;
-using UnityEngine.UI;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class HandView : MonoBehaviour
 {
@@ -11,59 +11,73 @@ public class HandView : MonoBehaviour
     [SerializeField] private Button passButton;
     [SerializeField] private TMP_Text statusText;
     [SerializeField] private RectTransform tableArea;
-    private List<CardData> playerHand;
-    private readonly List<CardView> tableCards = new List<CardView>();
-    private readonly List<CardView> cards = new List<CardView>();
+
+    private readonly List<CardView> handViews = new List<CardView>();
+    private readonly List<CardView> tableViews = new List<CardView>();
 
     private void Start()
     {
-        gameManager.TurnChanged += OnTurnChanged;
-        gameManager.CurrentPlayerChanged += OnCurrentPlayerChanged;
+        gameManager.StateChanged += Render;
         submitButton.onClick.AddListener(SubmitSelected);
-        passButton.onClick.AddListener(gameManager.PassDwarfTurn);
-        ShowHand(gameManager.CurrentPlayerIndex);
+        passButton.onClick.AddListener(Pass);
+        Render();
     }
 
-    private void OnCurrentPlayerChanged(int playerIndex)
+    private void Render()
     {
-        ShowHand(playerIndex);
-    }
+        RenderCards(gameManager.GetHand(gameManager.CurrentPlayerIndex),
+            transform, handViews, true);
+        RenderCards(gameManager.TableCards, tableArea, tableViews, false);
 
-    private void ShowHand(int playerIndex)
-    {
-        foreach (CardView card in cards)
-        {
-            card.Clicked -= OnCardClicked;
-            card.gameObject.SetActive(false);
-            Destroy(card.gameObject);
-        }
-
-        cards.Clear();
-        playerHand = gameManager.PlayerHands[playerIndex];
-
-        foreach (CardData data in playerHand)
-        {
-            CardView card = Instantiate(cardPrefab, transform, false);
-            card.SetCard(data);
-            cards.Add(card);
-            card.Clicked += OnCardClicked;
-            card.transform.localScale = Vector3.one * 0.7f;
-        }
-
-        ArrangeCards(cards);
-        UpdateTurnMessage();
-        Debug.Log($"플레이어 {playerIndex + 1}: 손패 {playerHand.Count}장");
-    }
-
-    private void UpdateTurnMessage()
-    {
-        passButton.interactable =
+        submitButton.interactable = !gameManager.IsRoundOver;
+        passButton.interactable = !gameManager.IsRoundOver &&
             gameManager.CurrentTurn == TurnType.Dwarf && gameManager.HasDwarfPlay;
 
+        if (gameManager.IsRoundOver)
+        {
+            statusText.text = "Round complete.";
+            return;
+        }
+
+        string penaltyMessage = gameManager.LastPenaltyPlayerIndex >= 0
+            ? $"Player {gameManager.LastPenaltyPlayerIndex + 1} takes the trick. "
+            : "";
         string turnMessage = gameManager.CurrentTurn == TurnType.Dwarf
             ? "Dwarf: select matching numbers, then Play."
             : "Giant: play one card; follow the lead color.";
-        statusText.text = $"Player {gameManager.CurrentPlayerIndex + 1} | {turnMessage}";
+        statusText.text = penaltyMessage +
+            $"Player {gameManager.CurrentPlayerIndex + 1} | {turnMessage}";
+    }
+
+    private void RenderCards(IReadOnlyList<CardData> data, Transform parent,
+        List<CardView> views, bool selectable)
+    {
+        foreach (CardView view in views)
+        {
+            view.Clicked -= OnCardClicked;
+            view.gameObject.SetActive(false);
+            Destroy(view.gameObject);
+        }
+
+        views.Clear();
+
+        for (int i = 0; i < data.Count; i++)
+        {
+            CardView view = Instantiate(cardPrefab, parent, false);
+            view.SetCard(data[i]);
+            view.enabled = selectable;
+            views.Add(view);
+
+            if (selectable)
+            {
+                view.Clicked += OnCardClicked;
+            }
+
+            RectTransform rect = (RectTransform)view.transform;
+            rect.localScale = Vector3.one * 0.7f;
+            rect.anchoredPosition = new Vector2(
+                (i - (data.Count - 1) * 0.5f) * 106f, 0f);
+        }
     }
 
     private void OnCardClicked(CardView card)
@@ -77,166 +91,39 @@ public class HandView : MonoBehaviour
 
         if (selected && gameManager.CurrentTurn == TurnType.Giant)
         {
-            ClearSelection();
+            foreach (CardView view in handViews)
+            {
+                view.SetSelected(false);
+            }
         }
 
         card.SetSelected(selected);
     }
 
-    private void OnTurnChanged(TurnType turn)
-    {
-        ClearSelection();
-        ClearTable();
-        UpdateTurnMessage();
-    }
-
     public void SubmitSelected()
     {
-        if (gameManager.IsRoundOver)
-        {
-            return;
-        }
+        List<CardData> selected = handViews.FindAll(view => view.IsSelected)
+            .ConvertAll(view => view.Data);
 
-        if (gameManager.CurrentTurn == TurnType.Giant)
-        {
-            SubmitGiantSelected();
-            return;
-        }
-
-        List<CardView> selected = cards.FindAll(card => card.IsSelected);
-
-        if (selected.Count == 0)
-        {
-            statusText.text = "Select at least one card.";
-            return;
-        }
-
-        int selectedNumber = GetDwarfNumber(selected);
-
-        if (selectedNumber < 0)
-        {
-            statusText.text =
-                "Use matching normal cards, optionally with L or G.";
-            return;
-        }
-
-        if (tableCards.Count > 0)
-        {
-            int previousCount = tableCards.Count;
-            int previousNumber = GetDwarfNumber(tableCards);
-
-            bool moreCards = selected.Count > previousCount;
-            bool sameCountAndHigher =
-                selected.Count == previousCount &&
-                selectedNumber > previousNumber;
-
-            if (!moreCards && !sameCountAndHigher)
-            {
-                statusText.text =
-                    "Play more cards, or the same count with a higher number.";
-                return;
-            }
-        }
-
-        ClearTable();
-
-        foreach (CardView card in selected)
-        {
-            card.SetSelected(false);
-            card.Clicked -= OnCardClicked;
-            cards.Remove(card);
-            playerHand.Remove(card.Data);
-            card.transform.SetParent(tableArea, false);
-            card.enabled = false;
-            tableCards.Add(card);
-        }
-
-        ArrangeCards(tableCards);
-        gameManager.CompleteDwarfPlay();
-    }
-
-    private int GetDwarfNumber(List<CardView> selected)
-    {
-        return gameManager.GetDwarfNumber(
-            selected.ConvertAll(card => card.Data)
-        );
-    }
-
-    private void SubmitGiantSelected()
-    {
-        List<CardView> selected = cards.FindAll(
-            card => card.IsSelected);
-
-        if (selected.Count != 1)
-        {
-            statusText.text = "Select exactly one card.";
-            return;
-        }
-
-        CardView card = selected[0];
-
-        if (!gameManager.TryPlayGiantCard(card.Data, out string error))
+        if (!gameManager.TrySubmitCards(selected, out string error))
         {
             statusText.text = error;
-            return;
-        }
-
-        card.SetSelected(false);
-        card.Clicked -= OnCardClicked;
-        cards.Remove(card);
-        card.transform.SetParent(tableArea, false);
-        card.enabled = false;
-        tableCards.Add(card);
-
-        ArrangeCards(cards);
-        ArrangeCards(tableCards);
-
-        if (gameManager.GiantCards.Count < gameManager.PlayerHands.Count)
-        {
-            gameManager.AdvancePlayer();
-        }
-        else
-        {
-            int penaltyPlayer = gameManager.ResolveGiantTrick();
-            statusText.text =
-                $"Player {penaltyPlayer + 1} takes the trick. " +
-                "Dwarf: select matching numbers, then Play.";
         }
     }
 
-    private void ArrangeCards(List<CardView> views)
+    private void Pass()
     {
-        for (int i = 0; i < views.Count; i++)
+        if (!gameManager.TryPass(out string error))
         {
-            RectTransform rect = (RectTransform)views[i].transform;
-            rect.anchoredPosition = new Vector2(
-                (i - (views.Count - 1) * 0.5f) * 106f, 0f);
+            statusText.text = error;
         }
-    }
-
-    private void ClearSelection()
-    {
-        foreach (CardView card in cards)
-        {
-            card.SetSelected(false);
-        }
-    }
-
-    private void ClearTable()
-    {
-        foreach (CardView card in tableCards)
-        {
-            Destroy(card.gameObject);
-        }
-
-        tableCards.Clear();
     }
 
     private void OnDestroy()
     {
-        if (passButton != null && gameManager != null)
+        if (gameManager != null)
         {
-            passButton.onClick.RemoveListener(gameManager.PassDwarfTurn);
+            gameManager.StateChanged -= Render;
         }
 
         if (submitButton != null)
@@ -244,17 +131,16 @@ public class HandView : MonoBehaviour
             submitButton.onClick.RemoveListener(SubmitSelected);
         }
 
-        if (gameManager != null)
+        if (passButton != null)
         {
-            gameManager.TurnChanged -= OnTurnChanged;
-            gameManager.CurrentPlayerChanged -= OnCurrentPlayerChanged;
+            passButton.onClick.RemoveListener(Pass);
         }
 
-        foreach (CardView card in cards)
+        foreach (CardView view in handViews)
         {
-            if (card != null)
+            if (view != null)
             {
-                card.Clicked -= OnCardClicked;
+                view.Clicked -= OnCardClicked;
             }
         }
     }
