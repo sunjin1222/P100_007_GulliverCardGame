@@ -1,16 +1,20 @@
 using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class ResultView : MonoBehaviour
 {
     [SerializeField] private GameManager gameManager;
     [SerializeField] private GameObject resultPanel;
     [SerializeField] private TMP_Text resultText;
+    [SerializeField] private Button restartButton;
 
     private void Start()
     {
         gameManager.RoundEnded += ShowResults;
+        restartButton.onClick.AddListener(Restart);
         resultPanel.SetActive(false);
 
         if (gameManager.IsRoundOver)
@@ -40,8 +44,24 @@ public class ResultView : MonoBehaviour
         resultPanel.transform.SetAsLastSibling();
     }
 
+    private void Restart()
+    {
+        if (!gameManager.IsRoundOver || !restartButton.interactable)
+        {
+            return;
+        }
+
+        restartButton.interactable = false;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
     private void OnDestroy()
     {
+        if (restartButton != null)
+        {
+            restartButton.onClick.RemoveListener(Restart);
+        }
+
         if (gameManager != null)
         {
             gameManager.RoundEnded -= ShowResults;
