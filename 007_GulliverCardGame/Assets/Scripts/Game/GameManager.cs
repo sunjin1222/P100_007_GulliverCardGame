@@ -36,7 +36,8 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        playerHands = DeckFactory.DealHands(playerCount, out excludedCards);
+        int startingPlayerCount = GameStartSettings.PlayerCount ?? playerCount;
+        playerHands = DeckFactory.DealHands(startingPlayerCount, out excludedCards);
         totalScores = new int[playerHands.Count];
     }
 
