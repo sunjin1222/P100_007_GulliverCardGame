@@ -10,11 +10,13 @@ public class ResultView : MonoBehaviour
     [SerializeField] private GameObject resultPanel;
     [SerializeField] private TMP_Text resultText;
     [SerializeField] private Button restartButton;
+    [SerializeField] private Button mainMenuButton;
 
     private void Start()
     {
         gameManager.RoundEnded += ShowResults;
         restartButton.onClick.AddListener(Restart);
+        mainMenuButton.onClick.AddListener(ReturnToMainMenu);
         resultPanel.SetActive(false);
 
         if (gameManager.IsRoundOver)
@@ -52,7 +54,21 @@ public class ResultView : MonoBehaviour
         }
 
         restartButton.interactable = false;
+        mainMenuButton.interactable = false;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    private void ReturnToMainMenu()
+    {
+        if (!gameManager.IsRoundOver || !mainMenuButton.interactable)
+        {
+            return;
+        }
+
+        restartButton.interactable = false;
+        mainMenuButton.interactable = false;
+        GameStartSettings.PlayerCount = null;
+        SceneManager.LoadScene("MainScene");
     }
 
     private void OnDestroy()
@@ -60,6 +76,11 @@ public class ResultView : MonoBehaviour
         if (restartButton != null)
         {
             restartButton.onClick.RemoveListener(Restart);
+        }
+
+        if (mainMenuButton != null)
+        {
+            mainMenuButton.onClick.RemoveListener(ReturnToMainMenu);
         }
 
         if (gameManager != null)
