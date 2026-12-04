@@ -18,22 +18,12 @@ public class OpponentTableView : MonoBehaviour
         layout4Players.gameObject.SetActive(false);
         layout5Players.gameObject.SetActive(false);
 
-        RectTransform layout;
+        RectTransform layout = GetLayout();
 
-        switch (gameManager.PlayerCount)
+        if (layout == null)
         {
-            case 3:
-                layout = layout3Players;
-                break;
-            case 4:
-                layout = layout4Players;
-                break;
-            case 5:
-                layout = layout5Players;
-                break;
-            default:
-                Debug.LogError("Table UI supports 3 to 5 players.");
-                return;
+            Debug.LogError("Table UI supports 3 to 5 players.");
+            return;
         }
 
         if (layout.childCount != gameManager.PlayerCount - 1)
@@ -56,6 +46,29 @@ public class OpponentTableView : MonoBehaviour
         Render();
     }
 
+    public RectTransform GetPlayedCardArea(int playerIndex)
+    {
+        RectTransform layout = GetLayout();
+
+        if (layout == null || playerIndex < 1 || playerIndex >= gameManager.PlayerCount)
+        {
+            return null;
+        }
+
+        return layout.GetChild(playerIndex - 1).Find("PlayedCardArea") as RectTransform;
+    }
+
+    private RectTransform GetLayout()
+    {
+        switch (gameManager.PlayerCount)
+        {
+            case 3: return layout3Players;
+            case 4: return layout4Players;
+            case 5: return layout5Players;
+            default: return null;
+        }
+    }
+
     private void Render()
     {
         for (int i = 0; i < opponents.Count; i++)
@@ -63,7 +76,7 @@ public class OpponentTableView : MonoBehaviour
             int playerIndex = i + 1;
 
             bool isCurrentTurn =
-                !gameManager.IsRoundOver &&
+                !gameManager.IsRoundOver && !gameManager.IsGiantResolutionPending &&
                 gameManager.CurrentPlayerIndex == playerIndex;
 
             opponents[i].Render(

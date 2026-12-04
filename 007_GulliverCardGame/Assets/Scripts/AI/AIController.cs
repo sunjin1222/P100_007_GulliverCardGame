@@ -8,6 +8,7 @@ public class AIController : MonoBehaviour
 {
     [SerializeField] private GameManager gameManager;
     [SerializeField, Min(0.1f)] private float turnDelaySeconds = 1f;
+    [SerializeField, Min(0f)] private float giantResolutionDelaySeconds = 1f;
 
     private CancellationTokenSource aiCancellation;
 
@@ -34,6 +35,15 @@ public class AIController : MonoBehaviour
                     return;
                 }
 
+                if (gameManager.IsGiantResolutionPending)
+                {
+                    await UniTask.Delay(TimeSpan.FromSeconds(giantResolutionDelaySeconds),
+                        cancellationToken: cancellationToken);
+                    cancellationToken.ThrowIfCancellationRequested();
+                    gameManager.TryResolveGiantTrick();
+                    continue;
+                }
+
                 int player = gameManager.CurrentPlayerIndex;
                 TurnType turn = gameManager.CurrentTurn;
                 bool fastDwarfTurn = turn == TurnType.Dwarf &&
@@ -52,7 +62,8 @@ public class AIController : MonoBehaviour
                 }
 
                 if (gameManager.CurrentPlayerIndex != player ||
-                    gameManager.CurrentTurn != turn || gameManager.CanHumanAct)
+                    gameManager.CurrentTurn != turn || gameManager.CanHumanAct ||
+                    gameManager.IsGiantResolutionPending)
                 {
                     continue;
                 }
