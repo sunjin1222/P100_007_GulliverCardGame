@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
     public CardColor LeadColor { get; private set; } = CardColor.None;
     public int LastPenaltyPlayerIndex { get; private set; } = -1;
     public IReadOnlyList<CardData> TableCards => tableCards.AsReadOnly();
+    public IReadOnlyList<int> GiantPlayerIndices => giantPlayerIndices.AsReadOnly();
     public IReadOnlyList<CardData> ExcludedCards => excludedCards.AsReadOnly();
     public IReadOnlyList<PlayerResult> Results => results.AsReadOnly();
 

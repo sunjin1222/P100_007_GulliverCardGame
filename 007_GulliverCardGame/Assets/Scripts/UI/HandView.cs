@@ -11,6 +11,8 @@ public class HandView : MonoBehaviour
     [SerializeField] private Button passButton;
     [SerializeField] private TMP_Text statusText;
     [SerializeField] private RectTransform tableArea;
+    [SerializeField] private RectTransform humanPlayedCardArea;
+    [SerializeField] private OpponentTableView opponentTableView;
     [SerializeField, Min(0f)] private float defaultSpacing = 80f;
 
     private readonly List<CardView> handViews = new List<CardView>();
@@ -28,7 +30,7 @@ public class HandView : MonoBehaviour
     {
         RenderCards(gameManager.GetHand(gameManager.HumanPlayerIndex),
             transform, handViews, true);
-        RenderCards(gameManager.TableCards, tableArea, tableViews, false);
+        RenderTableCards();
 
         submitButton.interactable = gameManager.CanHumanAct;
         passButton.interactable = gameManager.CanHumanAct &&
@@ -50,8 +52,35 @@ public class HandView : MonoBehaviour
             $"Player {gameManager.CurrentPlayerIndex + 1} | {turnMessage}";
     }
 
-    private void RenderCards(IReadOnlyList<CardData> data, Transform parent,
-        List<CardView> views, bool selectable)
+    private void RenderTableCards()
+    {
+        if (gameManager.CurrentTurn == TurnType.Dwarf || gameManager.PlayerCount > 5)
+        {
+            RenderCards(gameManager.TableCards, tableArea, tableViews, false);
+            return;
+        }
+
+        ClearCards(tableViews);
+
+        for (int i = 0; i < gameManager.TableCards.Count; i++)
+        {
+            int playerIndex = gameManager.GiantPlayerIndices[i];
+            RectTransform area = playerIndex == gameManager.HumanPlayerIndex
+                ? humanPlayedCardArea
+                : opponentTableView.GetPlayedCardArea(playerIndex);
+
+            CardView view = Instantiate(cardPrefab, area, false);
+            view.SetCard(gameManager.TableCards[i]);
+            view.enabled = false;
+            tableViews.Add(view);
+
+            RectTransform rect = (RectTransform)view.transform;
+            rect.localScale = Vector3.one * 0.7f;
+            rect.anchoredPosition = Vector2.zero;
+        }
+    }
+
+    private void ClearCards(List<CardView> views)
     {
         foreach (CardView view in views)
         {
@@ -61,6 +90,12 @@ public class HandView : MonoBehaviour
         }
 
         views.Clear();
+    }
+
+    private void RenderCards(IReadOnlyList<CardData> data, Transform parent,
+        List<CardView> views, bool selectable)
+    {
+        ClearCards(views);
 
         for (int i = 0; i < data.Count; i++)
         {
