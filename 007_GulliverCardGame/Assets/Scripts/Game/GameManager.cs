@@ -17,13 +17,15 @@ public class GameManager : MonoBehaviour
 
     public int PlayerCount => playerHands.Count;
     public int HumanPlayerIndex => 0;
-    public bool CanHumanAct => !IsRoundOver &&
+    public bool CanHumanAct => !IsRoundOver && !IsGiantResolutionPending &&
         CurrentPlayerIndex == HumanPlayerIndex && playerHands[HumanPlayerIndex].Count > 0;
     public int CurrentPlayerIndex { get; private set; }
     public TurnType CurrentTurn { get; private set; } = TurnType.Dwarf;
     public int CurrentRound { get; private set; } = 1;
     public bool IsRoundOver { get; private set; }
     public bool IsGameOver { get; private set; }
+    public bool IsGiantResolutionPending => CurrentTurn == TurnType.Giant &&
+        tableCards.Count == playerHands.Count;
     public bool HasDwarfPlay => lastDwarfPlayerIndex >= 0;
     public CardColor LeadColor { get; private set; } = CardColor.None;
     public int LastPenaltyPlayerIndex { get; private set; } = -1;
@@ -54,6 +56,12 @@ public class GameManager : MonoBehaviour
         if (IsRoundOver)
         {
             error = "The round is over.";
+            return false;
+        }
+
+        if (IsGiantResolutionPending)
+        {
+            error = "Wait for the giant trick to resolve.";
             return false;
         }
 
@@ -127,11 +135,7 @@ public class GameManager : MonoBehaviour
             tableCards.Add(card);
             giantPlayerIndices.Add(CurrentPlayerIndex);
 
-            if (tableCards.Count == playerHands.Count)
-            {
-                ResolveGiantTrick();
-            }
-            else
+            if (tableCards.Count < playerHands.Count)
             {
                 AdvancePlayer();
             }
@@ -159,6 +163,18 @@ public class GameManager : MonoBehaviour
             ChangeTurn(TurnType.Giant);
         }
 
+        NotifyStateChanged();
+        return true;
+    }
+
+    public bool TryResolveGiantTrick()
+    {
+        if (IsRoundOver || !IsGiantResolutionPending)
+        {
+            return false;
+        }
+
+        ResolveGiantTrick();
         NotifyStateChanged();
         return true;
     }

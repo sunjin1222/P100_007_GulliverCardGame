@@ -1878,6 +1878,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AIController
   gameManager: {fileID: 1900000032}
   turnDelaySeconds: 1
+  giantResolutionDelaySeconds: 1
 --- !u!1 &1900000140
 GameObject:
   m_ObjectHideFlags: 0

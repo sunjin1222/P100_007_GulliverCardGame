@@ -42,6 +42,12 @@ public class HandView : MonoBehaviour
             return;
         }
 
+        if (gameManager.IsGiantResolutionPending)
+        {
+            statusText.text = "All cards played. Resolving trick...";
+            return;
+        }
+
         string penaltyMessage = gameManager.LastPenaltyPlayerIndex >= 0
             ? $"Player {gameManager.LastPenaltyPlayerIndex + 1} takes the trick. "
             : "";

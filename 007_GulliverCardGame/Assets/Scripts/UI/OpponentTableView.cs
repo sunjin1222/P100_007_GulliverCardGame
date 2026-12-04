@@ -76,7 +76,7 @@ public class OpponentTableView : MonoBehaviour
             int playerIndex = i + 1;
 
             bool isCurrentTurn =
-                !gameManager.IsRoundOver &&
+                !gameManager.IsRoundOver && !gameManager.IsGiantResolutionPending &&
                 gameManager.CurrentPlayerIndex == playerIndex;
 
             opponents[i].Render(
