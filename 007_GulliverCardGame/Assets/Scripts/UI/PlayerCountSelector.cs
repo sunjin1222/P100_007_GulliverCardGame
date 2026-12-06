@@ -37,7 +37,7 @@ public class PlayerCountSelector : MonoBehaviour
 
     private void RefreshText()
     {
-        playerCountText.text = $"{SelectedPlayerCount} Players";
+        playerCountText.text = $"{SelectedPlayerCount}인";
     }
 
     private void OnDestroy()
