@@ -1,0 +1,1625 @@
+fileFormatVersion: 2
+guid: dc2cac622226d2c4f9a7d57b7312647f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1831209622271673724
+    second: rope-green_full
+  - first:
+      213: 2971814267891345347
+    second: rope-green_0
+  - first:
+      213: -8873169315130607053
+    second: rope-green_1
+  - first:
+      213: 827170676079020330
+    second: rope-green_2
+  - first:
+      213: 7346923603087331527
+    second: rope-green_3
+  - first:
+      213: 251207762064234610
+    second: rope-green_4
+  - first:
+      213: 9143633927314679115
+    second: rope-green_5
+  - first:
+      213: -6419882083755703412
+    second: rope-green_6
+  - first:
+      213: 4481162984656456755
+    second: rope-green_7
+  - first:
+      213: -6751152056757270317
+    second: rope-green_8
+  - first:
+      213: -6724094780528544351
+    second: rope-green_9
+  - first:
+      213: -8381657396016794122
+    second: rope-green_10
+  - first:
+      213: -8132890721168961273
+    second: rope-green_11
+  - first:
+      213: 2777726562096198586
+    second: rope-green_12
+  - first:
+      213: -6859686334461125294
+    second: rope-green_13
+  - first:
+      213: 4440466615272861627
+    second: rope-green_14
+  - first:
+      213: -62109831878445549
+    second: rope-green_15
+  - first:
+      213: -8004490407999156582
+    second: rope-green_16
+  - first:
+      213: 3409794020912784328
+    second: rope-green_17
+  - first:
+      213: 839434284812568463
+    second: rope-green_18
+  - first:
+      213: -7720874480185051907
+    second: rope-green_19
+  - first:
+      213: -4667139156080047750
+    second: rope-green_20
+  - first:
+      213: -6181395758667340768
+    second: rope-green_21
+  - first:
+      213: 3382451410865644724
+    second: rope-green_22
+  - first:
+      213: 5030395657927301383
+    second: rope-green_23
+  - first:
+      213: -7686006734196086730
+    second: rope-green_24
+  - first:
+      213: 1031361851799952047
+    second: rope-green_25
+  - first:
+      213: 7310658699080591742
+    second: rope-green_26
+  - first:
+      213: -5195655631142435548
+    second: rope-green_27
+  - first:
+      213: -6914186757677059213
+    second: rope-green_28
+  - first:
+      213: 3536378354986493951
+    second: rope-green_29
+  - first:
+      213: 7929029413047872779
+    second: rope-green_30
+  - first:
+      213: 6131038363618628613
+    second: rope-green_31
+  - first:
+      213: 7860011605843709564
+    second: rope-green_32
+  - first:
+      213: -6493598183332590587
+    second: rope-green_33
+  - first:
+      213: 2598309219017330932
+    second: rope-green_34
+  - first:
+      213: 1063391205996727973
+    second: rope-green_35
+  - first:
+      213: -5719998987114840184
+    second: rope-green_36
+  - first:
+      213: 4767955600621685258
+    second: rope-green_37
+  - first:
+      213: 7339299734033347616
+    second: rope-green_38
+  - first:
+      213: 1371892241257667452
+    second: rope-green_39
+  - first:
+      213: 4922775580567897150
+    second: rope-green_40
+  - first:
+      213: 1869160144219852038
+    second: rope-green_41
+  - first:
+      213: -5773145699237525
+    second: rope-green_42
+  - first:
+      213: 5836890000782713370
+    second: rope-green_43
+  - first:
+      213: -7251443180076138088
+    second: rope-green_44
+  - first:
+      213: 16417959431338227
+    second: rope-green_45
+  - first:
+      213: 1994497540752363673
+    second: rope-green_46
+  - first:
+      213: -5250515901594902025
+    second: rope-green_47
+  - first:
+      213: 4194729309704379208
+    second: rope-green_48
+  - first:
+      213: 7171983803240058152
+    second: rope-green_49
+  - first:
+      213: 8577191398510389808
+    second: rope-green_50
+  - first:
+      213: 1752215514297048549
+    second: rope-green_51
+  - first:
+      213: -4644279399006114803
+    second: rope-green_52
+  - first:
+      213: 6445843087579108912
+    second: rope-green_53
+  - first:
+      213: 2585341325438142256
+    second: rope-green_54
+  - first:
+      213: 362945986926795468
+    second: rope-green_55
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: rope-green_full
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1254
+        height: 1254
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf8a6fd87834c1b8878fba691ab36fc
+      internalID: 1831209622271673724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 23
+        width: 1239
+        height: 1033
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c7e910d4510e3920800000000000000
+      internalID: 2971814267891345347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_1
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 989
+        width: 27
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a7ebb158b2cd480800000000000000
+      internalID: -8873169315130607053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_2
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 921
+        width: 75
+        height: 216
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a294f4ce853ba7b00800000000000000
+      internalID: 827170676079020330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_3
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 1030
+        width: 102
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c014f1671485f560800000000000000
+      internalID: 7346923603087331527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_4
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 933
+        width: 203
+        height: 286
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 278d8aee0287c7300800000000000000
+      internalID: 251207762064234610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_5
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 997
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b452dc1ac96b4ee70800000000000000
+      internalID: 9143633927314679115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_6
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 986
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c83c8d1424ff7e6a0800000000000000
+      internalID: -6419882083755703412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_7
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 996
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33cc3190ef9403e30800000000000000
+      internalID: 4481162984656456755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_8
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 979
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d8c55839f61f42a0800000000000000
+      internalID: -6751152056757270317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_9
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 938
+        width: 31
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5b9824c673fa2a0800000000000000
+      internalID: -6724094780528544351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_10
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 976
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5b469910f5eab80800000000000000
+      internalID: -8381657396016794122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_11
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 966
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70157af9afa222f80800000000000000
+      internalID: -8132890721168961273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_12
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 955
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab339e857977c8620800000000000000
+      internalID: 2777726562096198586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_13
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 931
+        width: 16
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25dd7db7f9f7dc0a0800000000000000
+      internalID: -6859686334461125294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_14
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 947
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbfe1582cd4bf9d30800000000000000
+      internalID: 4440466615272861627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_15
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 949
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31673dddf67532ff0800000000000000
+      internalID: -62109831878445549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_16
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 950
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e403f22665ae090800000000000000
+      internalID: -8004490407999156582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_17
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 939
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c3e1cd9895025f20800000000000000
+      internalID: 3409794020912784328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_18
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 939
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f878986d80546ab00800000000000000
+      internalID: 839434284812568463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_19
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 924
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4f0353191f9d490800000000000000
+      internalID: -7720874480185051907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_20
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 918
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7948844aadfa3fb0800000000000000
+      internalID: -4667139156080047750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_21
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 896
+        width: 7
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 024e684de45473aa0800000000000000
+      internalID: -6181395758667340768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_22
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 931
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b46aae13a1e0fe20800000000000000
+      internalID: 3382451410865644724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_23
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 917
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7099c6ed23e8fc540800000000000000
+      internalID: 5030395657927301383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_24
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 921
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6386bf2f891d55590800000000000000
+      internalID: -7686006734196086730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_25
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 909
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faadc6bc322205e00800000000000000
+      internalID: 1031361851799952047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_26
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 915
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7961d07a5da47560800000000000000
+      internalID: 7310658699080591742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_27
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 921
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4254f723bb255e7b0800000000000000
+      internalID: -5195655631142435548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_28
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 921
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 373f2fdd6cfdb00a0800000000000000
+      internalID: -6914186757677059213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_29
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 923
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7a958906db31130800000000000000
+      internalID: 3536378354986493951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_30
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 915
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0da75acd32990e60800000000000000
+      internalID: 7929029413047872779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_31
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 911
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 504d7c778e2d51550800000000000000
+      internalID: 6131038363618628613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_32
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 909
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7e03c059ee541d60800000000000000
+      internalID: 7860011605843709564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_33
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 899
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50cc6585bda12e5a0800000000000000
+      internalID: -6493598183332590587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_34
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 902
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f09620e77c0f0420800000000000000
+      internalID: 2598309219017330932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_35
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 885
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae85b2faace1ce00800000000000000
+      internalID: 1063391205996727973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_36
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 891
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ffc612a3b7e90b0800000000000000
+      internalID: -5719998987114840184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_37
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 863
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ac3e76b5e2b2240800000000000000
+      internalID: 4767955600621685258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_38
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 708
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0243d2b093e6ad560800000000000000
+      internalID: 7339299734033347616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_39
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 552
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7b174e89b0f90310800000000000000
+      internalID: 1371892241257667452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_40
+      rect:
+        serializedVersion: 2
+        x: 1198
+        y: 469
+        width: 20
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3487bcfe46315440800000000000000
+      internalID: 4922775580567897150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_41
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 315
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60dca887f3790f910800000000000000
+      internalID: 1869160144219852038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_42
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 320
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b614c55ca5d7beff0800000000000000
+      internalID: -5773145699237525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_43
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 294
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a12eea1d78cc00150800000000000000
+      internalID: 5836890000782713370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_44
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 289
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89102a6f8d2bd5b90800000000000000
+      internalID: -7251443180076138088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_45
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 290
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f877df0c045a3000800000000000000
+      internalID: 16417959431338227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_46
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 240
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9905fed22f0edab10800000000000000
+      internalID: 1994497540752363673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_47
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 232
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f165ed1b9b6227b0800000000000000
+      internalID: -5250515901594902025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_48
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 230
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b59d1251ca63a30800000000000000
+      internalID: 4194729309704379208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_49
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 224
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82d8afe2541088360800000000000000
+      internalID: 7171983803240058152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_50
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 223
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a6fbe022e480770800000000000000
+      internalID: 8577191398510389808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_51
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 201
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ed9a930abe115810800000000000000
+      internalID: 1752215514297048549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_52
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 192
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0c63983e743c8fb0800000000000000
+      internalID: -4644279399006114803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_53
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 188
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0365f09f22c347950800000000000000
+      internalID: 6445843087579108912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_54
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 178
+        width: 37
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 037c0eddc3af0e320800000000000000
+      internalID: 2585341325438142256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: rope-green_55
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 180
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccadc6fb371790500800000000000000
+      internalID: 362945986926795468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      rope-green_0: 2971814267891345347
+      rope-green_1: -8873169315130607053
+      rope-green_10: -8381657396016794122
+      rope-green_11: -8132890721168961273
+      rope-green_12: 2777726562096198586
+      rope-green_13: -6859686334461125294
+      rope-green_14: 4440466615272861627
+      rope-green_15: -62109831878445549
+      rope-green_16: -8004490407999156582
+      rope-green_17: 3409794020912784328
+      rope-green_18: 839434284812568463
+      rope-green_19: -7720874480185051907
+      rope-green_2: 827170676079020330
+      rope-green_20: -4667139156080047750
+      rope-green_21: -6181395758667340768
+      rope-green_22: 3382451410865644724
+      rope-green_23: 5030395657927301383
+      rope-green_24: -7686006734196086730
+      rope-green_25: 1031361851799952047
+      rope-green_26: 7310658699080591742
+      rope-green_27: -5195655631142435548
+      rope-green_28: -6914186757677059213
+      rope-green_29: 3536378354986493951
+      rope-green_3: 7346923603087331527
+      rope-green_30: 7929029413047872779
+      rope-green_31: 6131038363618628613
+      rope-green_32: 7860011605843709564
+      rope-green_33: -6493598183332590587
+      rope-green_34: 2598309219017330932
+      rope-green_35: 1063391205996727973
+      rope-green_36: -5719998987114840184
+      rope-green_37: 4767955600621685258
+      rope-green_38: 7339299734033347616
+      rope-green_39: 1371892241257667452
+      rope-green_4: 251207762064234610
+      rope-green_40: 4922775580567897150
+      rope-green_41: 1869160144219852038
+      rope-green_42: -5773145699237525
+      rope-green_43: 5836890000782713370
+      rope-green_44: -7251443180076138088
+      rope-green_45: 16417959431338227
+      rope-green_46: 1994497540752363673
+      rope-green_47: -5250515901594902025
+      rope-green_48: 4194729309704379208
+      rope-green_49: 7171983803240058152
+      rope-green_5: 9143633927314679115
+      rope-green_50: 8577191398510389808
+      rope-green_51: 1752215514297048549
+      rope-green_52: -4644279399006114803
+      rope-green_53: 6445843087579108912
+      rope-green_54: 2585341325438142256
+      rope-green_55: 362945986926795468
+      rope-green_6: -6419882083755703412
+      rope-green_7: 4481162984656456755
+      rope-green_8: -6751152056757270317
+      rope-green_9: -6724094780528544351
+      rope-green_full: 1831209622271673724
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
