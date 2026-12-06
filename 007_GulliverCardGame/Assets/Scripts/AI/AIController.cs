@@ -9,6 +9,7 @@ public class AIController : MonoBehaviour
     [SerializeField] private GameManager gameManager;
     [SerializeField, Min(0.1f)] private float turnDelaySeconds = 1f;
     [SerializeField, Min(0f)] private float giantResolutionDelaySeconds = 1f;
+    [SerializeField, Min(0f)] private float dwarfResolutionDelaySeconds = 0.7f;
 
     private CancellationTokenSource aiCancellation;
 
@@ -27,7 +28,8 @@ public class AIController : MonoBehaviour
             while (!gameManager.IsRoundOver)
             {
                 await UniTask.WaitUntil(
-                    () => gameManager.IsRoundOver || !gameManager.CanHumanAct,
+                    () => gameManager.IsRoundOver ||
+                        (!gameManager.IsPaused && !gameManager.IsCountryTransitioning && !gameManager.CanHumanAct),
                     cancellationToken: cancellationToken);
 
                 if (gameManager.IsRoundOver)
@@ -35,11 +37,20 @@ public class AIController : MonoBehaviour
                     return;
                 }
 
+                if (gameManager.IsDwarfResolutionPending)
+                {
+                    await WaitForTurnDelayAsync(dwarfResolutionDelaySeconds, cancellationToken);
+                    cancellationToken.ThrowIfCancellationRequested();
+                    if (gameManager.IsPaused || gameManager.IsCountryTransitioning) continue;
+                    gameManager.TryResolveDwarfTurn();
+                    continue;
+                }
+
                 if (gameManager.IsGiantResolutionPending)
                 {
-                    await UniTask.Delay(TimeSpan.FromSeconds(giantResolutionDelaySeconds),
-                        cancellationToken: cancellationToken);
+                    await WaitForTurnDelayAsync(giantResolutionDelaySeconds, cancellationToken);
                     cancellationToken.ThrowIfCancellationRequested();
+                    if (gameManager.IsPaused || gameManager.IsCountryTransitioning) continue;
                     gameManager.TryResolveGiantTrick();
                     continue;
                 }
@@ -52,8 +63,7 @@ public class AIController : MonoBehaviour
                     ? turnDelaySeconds * 0.5f
                     : turnDelaySeconds;
 
-                await UniTask.Delay(TimeSpan.FromSeconds(delay),
-                    cancellationToken: cancellationToken);
+                await WaitForTurnDelayAsync(delay, cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();
 
                 if (gameManager.IsRoundOver)
@@ -61,9 +71,9 @@ public class AIController : MonoBehaviour
                     return;
                 }
 
-                if (gameManager.CurrentPlayerIndex != player ||
+                if (gameManager.IsPaused || gameManager.IsCountryTransitioning || gameManager.CurrentPlayerIndex != player ||
                     gameManager.CurrentTurn != turn || gameManager.CanHumanAct ||
-                    gameManager.IsGiantResolutionPending)
+                    gameManager.IsDwarfResolutionPending || gameManager.IsGiantResolutionPending)
                 {
                     continue;
                 }
@@ -104,6 +114,17 @@ public class AIController : MonoBehaviour
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
             // Round completion and scene destruction are normal cancellation paths.
+        }
+    }
+
+    private async UniTask WaitForTurnDelayAsync(float seconds, CancellationToken cancellationToken)
+    {
+        float elapsed = 0f;
+
+        while (elapsed < seconds)
+        {
+            await UniTask.Yield(PlayerLoopTiming.Update, cancellationToken);
+            if (!gameManager.IsPaused) elapsed += Time.deltaTime;
         }
     }
 

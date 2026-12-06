@@ -26,8 +26,8 @@ public class OpponentView : MonoBehaviour
     public void Render(int playerIndex, int cardCount, bool isCurrentTurn)
     {
         nameText.text = $"AI {playerIndex}";
-        nameText.color = isCurrentTurn ? Color.yellow : Color.white;
-        countText.text = $"{cardCount} cards";
+        nameText.color = isCurrentTurn ? Color.darkRed : Color.black;
+        countText.text = $"{cardCount} ¿Â";
 
         int visibleCount = Mathf.Clamp(cardCount, 0, MaxVisibleCards);
         float cardWidth = cardBackTemplate.rect.width;
