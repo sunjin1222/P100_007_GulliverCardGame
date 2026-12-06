@@ -1,5 +1,5 @@
-using System.Collections.Generic;
 using TMPro;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,11 +9,17 @@ public class HandView : MonoBehaviour
     [SerializeField] private GameManager gameManager;
     [SerializeField] private Button submitButton;
     [SerializeField] private Button passButton;
-    [SerializeField] private TMP_Text statusText;
+    [SerializeField] private Button sortButton;
+    [SerializeField] private TMP_Text sortModeText;
+    [SerializeField] private string numberSortLabel;
+    [SerializeField] private string suitSortLabel;
+    [SerializeField] private ErrorMessageView errorMessageView;
     [SerializeField] private RectTransform tableArea;
     [SerializeField] private RectTransform humanPlayedCardArea;
     [SerializeField] private OpponentTableView opponentTableView;
     [SerializeField, Min(0f)] private float defaultSpacing = 80f;
+
+    private bool sortBySuit;
 
     private readonly List<CardView> handViews = new List<CardView>();
     private readonly List<CardView> tableViews = new List<CardView>();
@@ -21,41 +27,71 @@ public class HandView : MonoBehaviour
     private void Start()
     {
         gameManager.StateChanged += Render;
+        gameManager.PauseChanged += RefreshActions;
         submitButton.onClick.AddListener(SubmitSelected);
         passButton.onClick.AddListener(Pass);
+        if (sortButton != null) sortButton.onClick.AddListener(ToggleSort);
         Render();
+    }
+
+    private void RefreshActions()
+    {
+        if (sortButton != null) sortButton.interactable = !gameManager.IsPaused && !gameManager.IsRoundOver;
+        submitButton.interactable = gameManager.CanHumanAct;
+        passButton.interactable = gameManager.CanHumanAct &&
+            gameManager.CurrentTurn == TurnType.Dwarf && gameManager.HasDwarfPlay;
     }
 
     private void Render()
     {
         RenderCards(gameManager.GetHand(gameManager.HumanPlayerIndex),
             transform, handViews, true);
+        SortHand();
         RenderTableCards();
+        errorMessageView.Clear();
 
-        submitButton.interactable = gameManager.CanHumanAct;
-        passButton.interactable = gameManager.CanHumanAct &&
-            gameManager.CurrentTurn == TurnType.Dwarf && gameManager.HasDwarfPlay;
+        RefreshActions();
 
-        if (gameManager.IsRoundOver)
+    }
+
+    public void ToggleSort()
+    {
+        if (gameManager.IsPaused || gameManager.IsRoundOver) return;
+        sortBySuit = !sortBySuit;
+        SortHand();
+    }
+
+    private void SortHand()
+    {
+        handViews.Sort((left, right) => CompareCards(left.Data, right.Data));
+        foreach (CardView view in handViews) view.transform.SetAsLastSibling();
+        LayoutCards(handViews, (RectTransform)transform);
+        if (sortModeText != null)
+            sortModeText.text = sortBySuit ? suitSortLabel : numberSortLabel;
+    }
+
+    private int CompareCards(CardData left, CardData right)
+    {
+        int specialOrder = GetSpecialOrder(left.Type).CompareTo(GetSpecialOrder(right.Type));
+        if (specialOrder != 0) return specialOrder;
+        if (left.Type != CardType.Normal) return 0;
+
+        int numberOrder = left.Number.CompareTo(right.Number);
+        int suitOrder = left.Color.CompareTo(right.Color);
+        return sortBySuit
+            ? (suitOrder != 0 ? suitOrder : numberOrder)
+            : (numberOrder != 0 ? numberOrder : suitOrder);
+    }
+
+    private static int GetSpecialOrder(CardType type)
+    {
+        switch (type)
         {
-            statusText.text = "Round complete.";
-            return;
+            case CardType.Lilliput: return 1;
+            case CardType.Brobdingnag: return 2;
+            case CardType.Gulliver: return 3;
+            default: return 0;
         }
-
-        if (gameManager.IsGiantResolutionPending)
-        {
-            statusText.text = "All cards played. Resolving trick...";
-            return;
-        }
-
-        string penaltyMessage = gameManager.LastPenaltyPlayerIndex >= 0
-            ? $"Player {gameManager.LastPenaltyPlayerIndex + 1} takes the trick. "
-            : "";
-        string turnMessage = gameManager.CurrentTurn == TurnType.Dwarf
-            ? "Dwarf: select matching numbers, then Play."
-            : "Giant: play one card; follow the lead color.";
-        statusText.text = penaltyMessage +
-            $"Player {gameManager.CurrentPlayerIndex + 1} | {turnMessage}";
     }
 
     private void RenderTableCards()
@@ -183,7 +219,7 @@ public class HandView : MonoBehaviour
 
         if (!gameManager.TrySubmitCards(selected, out string error))
         {
-            statusText.text = error;
+            errorMessageView.Show(error);
         }
     }
 
@@ -196,7 +232,7 @@ public class HandView : MonoBehaviour
 
         if (!gameManager.TryPass(out string error))
         {
-            statusText.text = error;
+            errorMessageView.Show(error);
         }
     }
 
@@ -205,6 +241,7 @@ public class HandView : MonoBehaviour
         if (gameManager != null)
         {
             gameManager.StateChanged -= Render;
+            gameManager.PauseChanged -= RefreshActions;
         }
 
         if (submitButton != null)
@@ -215,6 +252,11 @@ public class HandView : MonoBehaviour
         if (passButton != null)
         {
             passButton.onClick.RemoveListener(Pass);
+        }
+
+        if (sortButton != null)
+        {
+            sortButton.onClick.RemoveListener(ToggleSort);
         }
 
         foreach (CardView view in handViews)

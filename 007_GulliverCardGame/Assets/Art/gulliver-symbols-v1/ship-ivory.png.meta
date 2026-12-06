@@ -1,0 +1,975 @@
+fileFormatVersion: 2
+guid: 82a702941adc27340ab7f8ac23ffd09d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8305588206529020318
+    second: ship-ivory_0
+  - first:
+      213: -6497159378006637080
+    second: ship-ivory_1
+  - first:
+      213: -6174307247646460157
+    second: ship-ivory_2
+  - first:
+      213: -5728215132697025606
+    second: ship-ivory_3
+  - first:
+      213: -6941650894979284885
+    second: ship-ivory_4
+  - first:
+      213: 3466354075162812516
+    second: ship-ivory_5
+  - first:
+      213: 6492721410611796551
+    second: ship-ivory_6
+  - first:
+      213: -786973250932264021
+    second: ship-ivory_7
+  - first:
+      213: 5566298937654593504
+    second: ship-ivory_8
+  - first:
+      213: 6557323172099239262
+    second: ship-ivory_9
+  - first:
+      213: -2461636110188811946
+    second: ship-ivory_10
+  - first:
+      213: 581927385271615030
+    second: ship-ivory_11
+  - first:
+      213: -2239171121011612517
+    second: ship-ivory_12
+  - first:
+      213: -4925565754082951934
+    second: ship-ivory_13
+  - first:
+      213: 6024243521278093961
+    second: ship-ivory_14
+  - first:
+      213: 2574120730331880365
+    second: ship-ivory_15
+  - first:
+      213: -1665902090777633961
+    second: ship-ivory_16
+  - first:
+      213: 7831355304941047244
+    second: ship-ivory_17
+  - first:
+      213: 9019215334928819121
+    second: ship-ivory_18
+  - first:
+      213: -4310641520944998439
+    second: ship-ivory_19
+  - first:
+      213: 152492027074591055
+    second: ship-ivory_20
+  - first:
+      213: -3237851309992186245
+    second: ship-ivory_21
+  - first:
+      213: -5191325216677739999
+    second: ship-ivory_22
+  - first:
+      213: 5256423276955611437
+    second: ship-ivory_23
+  - first:
+      213: 3428129851363078626
+    second: ship-ivory_24
+  - first:
+      213: 874356990273366504
+    second: ship-ivory_25
+  - first:
+      213: 7741047963839190864
+    second: ship-ivory_26
+  - first:
+      213: 5682415778493322824
+    second: ship-ivory_27
+  - first:
+      213: 6749759067083435973
+    second: ship-ivory_28
+  - first:
+      213: 7226937412459767446
+    second: ship-ivory_29
+  - first:
+      213: -3137449553340737166
+    second: ship-ivory_30
+  - first:
+      213: -2510956780449561778
+    second: ship-ivory_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ship-ivory_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1235
+        height: 1226
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ef923f78f9cbc80800000000000000
+      internalID: -8305588206529020318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_1
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 1028
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e501d818f375d5a0800000000000000
+      internalID: -6497159378006637080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_2
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 1044
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 307b9e96544705aa0800000000000000
+      internalID: -6174307247646460157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_3
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 1043
+        width: 69
+        height: 189
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab3a39aafaa4180b0800000000000000
+      internalID: -5728215132697025606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_4
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 955
+        width: 42
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b60ccf91a4d4aaf90800000000000000
+      internalID: -6941650894979284885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_5
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 1030
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 460aec37aa6fa1030800000000000000
+      internalID: 3466354075162812516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_6
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 873
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74ad61919b7ca1a50800000000000000
+      internalID: 6492721410611796551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_7
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 710
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3b2727ffb1415f0800000000000000
+      internalID: -786973250932264021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_8
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 632
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e7498c64677f3d40800000000000000
+      internalID: 5566298937654593504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_9
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 593
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5da96eceaa400b50800000000000000
+      internalID: 6557323172099239262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_10
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 527
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659ebe5000386ddd0800000000000000
+      internalID: -2461636110188811946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_11
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 532
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ebf2cafdb631800800000000000000
+      internalID: 581927385271615030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_12
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 517
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b942ac4aabddce0e0800000000000000
+      internalID: -2239171121011612517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_13
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 517
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20d7e0e1b00e4abb0800000000000000
+      internalID: -4925565754082951934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_14
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 513
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98aaa3690996a9350800000000000000
+      internalID: 6024243521278093961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_15
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 513
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dab966c7a2d19b320800000000000000
+      internalID: 2574120730331880365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_16
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 409
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b5e90ffd681e8e0800000000000000
+      internalID: -1665902090777633961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_17
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 385
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccdc1e458209eac60800000000000000
+      internalID: 7831355304941047244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_18
+      rect:
+        serializedVersion: 2
+        x: 1081
+        y: 341
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b3203faf80ba2d70800000000000000
+      internalID: 9019215334928819121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_19
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 343
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d7160e10668d24c0800000000000000
+      internalID: -4310641520944998439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_20
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 341
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f493cd0d0b2cd1200800000000000000
+      internalID: 152492027074591055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_21
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 312
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7ee1607367d013d0800000000000000
+      internalID: -3237851309992186245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_22
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 216
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12245626835b4f7b0800000000000000
+      internalID: -5191325216677739999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_23
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 214
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d21b804ee1192f840800000000000000
+      internalID: 5256423276955611437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_24
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 128
+        width: 37
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e1b862dfe9239f20800000000000000
+      internalID: 3428129851363078626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_25
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 66
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e9af14dc07522c00800000000000000
+      internalID: 874356990273366504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_26
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 70
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05755e9fb1abd6b60800000000000000
+      internalID: 7741047963839190864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_27
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 63
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8465b273b0ffbde40800000000000000
+      internalID: 5682415778493322824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_28
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 64
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cfeaf81c16fbad50800000000000000
+      internalID: 6749759067083435973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_29
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 61
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69625a3694d3b4460800000000000000
+      internalID: 7226937412459767446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_30
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 59
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 279da60114a8574d0800000000000000
+      internalID: -3137449553340737166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ship-ivory_31
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 7
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4302fe9c1a472dd0800000000000000
+      internalID: -2510956780449561778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ship-ivory_0: -8305588206529020318
+      ship-ivory_1: -6497159378006637080
+      ship-ivory_10: -2461636110188811946
+      ship-ivory_11: 581927385271615030
+      ship-ivory_12: -2239171121011612517
+      ship-ivory_13: -4925565754082951934
+      ship-ivory_14: 6024243521278093961
+      ship-ivory_15: 2574120730331880365
+      ship-ivory_16: -1665902090777633961
+      ship-ivory_17: 7831355304941047244
+      ship-ivory_18: 9019215334928819121
+      ship-ivory_19: -4310641520944998439
+      ship-ivory_2: -6174307247646460157
+      ship-ivory_20: 152492027074591055
+      ship-ivory_21: -3237851309992186245
+      ship-ivory_22: -5191325216677739999
+      ship-ivory_23: 5256423276955611437
+      ship-ivory_24: 3428129851363078626
+      ship-ivory_25: 874356990273366504
+      ship-ivory_26: 7741047963839190864
+      ship-ivory_27: 5682415778493322824
+      ship-ivory_28: 6749759067083435973
+      ship-ivory_29: 7226937412459767446
+      ship-ivory_3: -5728215132697025606
+      ship-ivory_30: -3137449553340737166
+      ship-ivory_31: -2510956780449561778
+      ship-ivory_4: -6941650894979284885
+      ship-ivory_5: 3466354075162812516
+      ship-ivory_6: 6492721410611796551
+      ship-ivory_7: -786973250932264021
+      ship-ivory_8: 5566298937654593504
+      ship-ivory_9: 6557323172099239262
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,949 @@
+fileFormatVersion: 2
+guid: 2fb66d545a1037043b26366a2e47bc97
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1117772168846921786
+    second: crown-yellow_full
+  - first:
+      213: 7518458259253596987
+    second: crown-yellow_0
+  - first:
+      213: -8664037932225904189
+    second: crown-yellow_1
+  - first:
+      213: 8033109640711725337
+    second: crown-yellow_2
+  - first:
+      213: -6459250790269090391
+    second: crown-yellow_3
+  - first:
+      213: 7777321460583144799
+    second: crown-yellow_4
+  - first:
+      213: 5416707897634010673
+    second: crown-yellow_5
+  - first:
+      213: 7843424595978954743
+    second: crown-yellow_6
+  - first:
+      213: -7573145479179967794
+    second: crown-yellow_7
+  - first:
+      213: 2203521322625523669
+    second: crown-yellow_8
+  - first:
+      213: 199924664439216936
+    second: crown-yellow_9
+  - first:
+      213: 6626283598598882429
+    second: crown-yellow_10
+  - first:
+      213: 3130032273236413381
+    second: crown-yellow_11
+  - first:
+      213: 6349172592460797027
+    second: crown-yellow_12
+  - first:
+      213: -7354805954265802630
+    second: crown-yellow_13
+  - first:
+      213: 978963270680825878
+    second: crown-yellow_14
+  - first:
+      213: 6225916151990449466
+    second: crown-yellow_15
+  - first:
+      213: -4334446133480902092
+    second: crown-yellow_16
+  - first:
+      213: -549091234986986391
+    second: crown-yellow_17
+  - first:
+      213: 7827243631408816770
+    second: crown-yellow_18
+  - first:
+      213: 8060245627368409315
+    second: crown-yellow_19
+  - first:
+      213: 4600025092553046478
+    second: crown-yellow_20
+  - first:
+      213: 145645329374140776
+    second: crown-yellow_21
+  - first:
+      213: -2188367322336670299
+    second: crown-yellow_22
+  - first:
+      213: -6828321331588827778
+    second: crown-yellow_23
+  - first:
+      213: -240141260825160389
+    second: crown-yellow_24
+  - first:
+      213: -8307513548168979725
+    second: crown-yellow_25
+  - first:
+      213: 2534761135898185706
+    second: crown-yellow_26
+  - first:
+      213: -420250960720511095
+    second: crown-yellow_27
+  - first:
+      213: -4364231098556179080
+    second: crown-yellow_28
+  - first:
+      213: 926811273476476197
+    second: crown-yellow_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: crown-yellow_full
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1254
+        height: 1254
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57e60d607bc74aa29be0ac8d48fe2e6c
+      internalID: 1117772168846921786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_0
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 1060
+        width: 138
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b339969c3fde65860800000000000000
+      internalID: 7518458259253596987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_1
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 1058
+        width: 32
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c14a29976723c780800000000000000
+      internalID: -8664037932225904189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_2
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 1092
+        width: 33
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 911636038a65b7f60800000000000000
+      internalID: 8033109640711725337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_3
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 1052
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a589daf0a12c56a0800000000000000
+      internalID: -6459250790269090391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_4
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 119
+        width: 1173
+        height: 904
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5d941299a89eeb60800000000000000
+      internalID: 7777321460583144799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_5
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 1020
+        width: 20
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 136378a42230c2b40800000000000000
+      internalID: 5416707897634010673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_6
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 1012
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f723e12d1179dc60800000000000000
+      internalID: 7843424595978954743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_7
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 966
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec26f199f48c6e690800000000000000
+      internalID: -7573145479179967794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_8
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 965
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dfd71ad7fa749e10800000000000000
+      internalID: 2203521322625523669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_9
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 911
+        width: 24
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b1dbd4c6646c200800000000000000
+      internalID: 199924664439216936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_10
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 885
+        width: 39
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d74cb7b43d945fb50800000000000000
+      internalID: 6626283598598882429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_11
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 841
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cbc3c5d4cb107b20800000000000000
+      internalID: 3130032273236413381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_12
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 851
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 364954f55dacc1850800000000000000
+      internalID: 6349172592460797027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_13
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 835
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a781f08b3fa7ee990800000000000000
+      internalID: -7354805954265802630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_14
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 746
+        width: 62
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610d51d68e9f59d00800000000000000
+      internalID: 978963270680825878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_15
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 677
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a35f1c001c5e66650800000000000000
+      internalID: 6225916151990449466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_16
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 637
+        width: 49
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4323ecbd434f8d3c0800000000000000
+      internalID: -4334446133480902092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_17
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 639
+        width: 29
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 964f1555e6c3168f0800000000000000
+      internalID: -549091234986986391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_18
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 634
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 282af8cbc94ff9c60800000000000000
+      internalID: 7827243631408816770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_19
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 622
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e880bd61bebbdf60800000000000000
+      internalID: 8060245627368409315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_20
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 598
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec9f18f137296df30800000000000000
+      internalID: 4600025092553046478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_21
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 596
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8695a88c7af650200800000000000000
+      internalID: 145645329374140776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_22
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 256
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5adcc0ac38b51a1e0800000000000000
+      internalID: -2188367322336670299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_23
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 192
+        width: 663
+        height: 205
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e75fc6a4dedec31a0800000000000000
+      internalID: -6828321331588827778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_24
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 208
+        width: 51
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b351a9cabc8daacf0800000000000000
+      internalID: -240141260825160389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_25
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 184
+        width: 33
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fa94aa6178c5bc80800000000000000
+      internalID: -8307513548168979725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_26
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 168
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aef4da7c2d74d2320800000000000000
+      internalID: 2534761135898185706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_27
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 160
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98fbcb15af7fa2af0800000000000000
+      internalID: -420250960720511095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_28
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 160
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87d98d440f22f63c0800000000000000
+      internalID: -4364231098556179080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: crown-yellow_29
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 130
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52d846951f1bcdc00800000000000000
+      internalID: 926811273476476197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      crown-yellow_0: 7518458259253596987
+      crown-yellow_1: -8664037932225904189
+      crown-yellow_10: 6626283598598882429
+      crown-yellow_11: 3130032273236413381
+      crown-yellow_12: 6349172592460797027
+      crown-yellow_13: -7354805954265802630
+      crown-yellow_14: 978963270680825878
+      crown-yellow_15: 6225916151990449466
+      crown-yellow_16: -4334446133480902092
+      crown-yellow_17: -549091234986986391
+      crown-yellow_18: 7827243631408816770
+      crown-yellow_19: 8060245627368409315
+      crown-yellow_2: 8033109640711725337
+      crown-yellow_20: 4600025092553046478
+      crown-yellow_21: 145645329374140776
+      crown-yellow_22: -2188367322336670299
+      crown-yellow_23: -6828321331588827778
+      crown-yellow_24: -240141260825160389
+      crown-yellow_25: -8307513548168979725
+      crown-yellow_26: 2534761135898185706
+      crown-yellow_27: -420250960720511095
+      crown-yellow_28: -4364231098556179080
+      crown-yellow_29: 926811273476476197
+      crown-yellow_3: -6459250790269090391
+      crown-yellow_4: 7777321460583144799
+      crown-yellow_5: 5416707897634010673
+      crown-yellow_6: 7843424595978954743
+      crown-yellow_7: -7573145479179967794
+      crown-yellow_8: 2203521322625523669
+      crown-yellow_9: 199924664439216936
+      crown-yellow_full: 1117772168846921786
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,5 +1,4 @@
-using System.Text;
-using TMPro;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -8,7 +7,11 @@ public class ResultView : MonoBehaviour
 {
     [SerializeField] private GameManager gameManager;
     [SerializeField] private GameObject resultPanel;
-    [SerializeField] private TMP_Text resultText;
+    [SerializeField] private ResultRowView rowPrefab;
+    [SerializeField] private RectTransform rowsArea;
+    [SerializeField, Min(0f)] private float rowSpacing = 58f;
+
+    private readonly List<ResultRowView> rows = new List<ResultRowView>();
     [SerializeField] private Button restartButton;
     [SerializeField] private Button mainMenuButton;
 
@@ -27,21 +30,25 @@ public class ResultView : MonoBehaviour
 
     private void ShowResults()
     {
-        StringBuilder text = new StringBuilder();
-        text.AppendLine($"ROUND {gameManager.CurrentRound} RESULTS");
-        text.AppendLine();
-
-        foreach (PlayerResult result in gameManager.Results)
+        foreach (ResultRowView row in rows)
         {
-            text.AppendLine(
-                $"#{result.Rank}  Player {result.PlayerIndex + 1}" +
-                $"  |  Cards: {result.RemainingCards}" +
-                $"  |  Score: {result.RoundScore}" +
-                $"  |  Total: {result.TotalScore}"
-            );
+            row.gameObject.SetActive(false);
+            Destroy(row.gameObject);
+        }
+        rows.Clear();
+
+        IReadOnlyList<PlayerResult> results = gameManager.Results;
+        for (int i = 0; i < results.Count; i++)
+        {
+            PlayerResult result = results[i];
+            bool tied = (i > 0 && results[i - 1].Rank == result.Rank) ||
+                (i + 1 < results.Count && results[i + 1].Rank == result.Rank);
+            ResultRowView row = Instantiate(rowPrefab, rowsArea, false);
+            row.SetResult(result, gameManager.HumanPlayerIndex, tied);
+            ((RectTransform)row.transform).anchoredPosition = new Vector2(0f, -i * rowSpacing);
+            rows.Add(row);
         }
 
-        resultText.text = text.ToString();
         resultPanel.SetActive(true);
         resultPanel.transform.SetAsLastSibling();
     }
@@ -68,6 +75,7 @@ public class ResultView : MonoBehaviour
         restartButton.interactable = false;
         mainMenuButton.interactable = false;
         GameStartSettings.PlayerCount = null;
+        GameStartSettings.StartMode = StartingPlayerMode.Random;
         SceneManager.LoadScene("MainScene");
     }
 

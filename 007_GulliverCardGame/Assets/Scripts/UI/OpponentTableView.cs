@@ -43,6 +43,7 @@ public class OpponentTableView : MonoBehaviour
         }
 
         gameManager.StateChanged += Render;
+        gameManager.PauseChanged += Render;
         Render();
     }
 
@@ -56,6 +57,13 @@ public class OpponentTableView : MonoBehaviour
         }
 
         return layout.GetChild(playerIndex - 1).Find("PlayedCardArea") as RectTransform;
+    }
+
+    public RectTransform GetPassBubbleAnchor(int playerIndex)
+    {
+        RectTransform playedArea = GetPlayedCardArea(playerIndex);
+        return playedArea != null
+            ? playedArea.parent.Find("PassBubbleAnchor") as RectTransform : null;
     }
 
     private RectTransform GetLayout()
@@ -76,7 +84,8 @@ public class OpponentTableView : MonoBehaviour
             int playerIndex = i + 1;
 
             bool isCurrentTurn =
-                !gameManager.IsRoundOver && !gameManager.IsGiantResolutionPending &&
+                !gameManager.IsRoundOver && !gameManager.IsDwarfResolutionPending && !gameManager.IsGiantResolutionPending &&
+                !gameManager.IsCountryTransitioning && !gameManager.IsPaused &&
                 gameManager.CurrentPlayerIndex == playerIndex;
 
             opponents[i].Render(
@@ -91,6 +100,7 @@ public class OpponentTableView : MonoBehaviour
         if (gameManager != null)
         {
             gameManager.StateChanged -= Render;
+            gameManager.PauseChanged -= Render;
         }
     }
 }
